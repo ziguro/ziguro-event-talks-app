@@ -1,0 +1,1 @@
+# Operating System files\n.DS_Store\nThumbs.db\n\n# Dependencies (if any are added later)\n/node_modules\n\n# Build artifacts (if any build process is introduced)\n/dist\n/build\n\n# Log files\nnpm-debug.log*\nyarn-debug.log*\n*.log\n\n# Editor directories and files\n.idea/\n.vscode/\n*.swp\n.fusebox/\n

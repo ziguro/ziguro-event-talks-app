@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talk Day 2026</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        h1, h2, h3 {
+            color: #0056b3;
+        }
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .controls input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            flex-grow: 1;
+            min-width: 200px;
+        }
+        #categoryFilters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .category-button {
+            background-color: #e2e6ea;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+        .category-button:hover {
+            background-color: #d1d6db;
+        }
+        .category-button.active {
+            background-color: #0056b3;
+            color: #fff;
+        }
+        #schedule {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .talk-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .talk-item:hover {
+            background-color: #eef;
+        }
+        .talk-time {
+            flex: 0 0 120px;
+            font-weight: bold;
+            color: #555;
+            margin-right: 20px;
+        }
+        .talk-details-summary {
+            flex-grow: 1;
+        }
+        .talk-details-summary h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #007bff;
+        }
+        .talk-details-summary p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .break-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            background-color: #fafafa;
+            align-items: center;
+        }
+        .break-item .break-time {
+            flex: 0 0 120px;
+            font-weight: bold;
+            color: #777;
+            margin-right: 20px;
+        }
+        .break-item .break-label {
+            font-style: italic;
+            color: #777;
+        }
+
+        #talkDetail {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        #talkDetail h2 {
+            margin-top: 0;
+        }
+        #talkDetail button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+        }
+        #talkDetail button:hover {
+            background-color: #0056b3;
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #777;
+            font-size: 0.9em;
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talk Day 2026</h1>
+        <p>A full day of technical insights and innovation.</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <input type="text" id="categorySearch" placeholder="Search by category...">
+            <div id="categoryFilters">
+                <!-- Category buttons will be rendered here -->
+            </div>
+        </section>
+
+        <section id="schedule">
+            <h2>Event Schedule</h2>
+            <div id="talksList">
+                <!-- Talks will be rendered here -->
+            </div>
+        </section>
+
+        <section id="talkDetail" class="hidden">
+            <h2>Talk Details</h2>
+            <h3 id="detailTitle"></h3>
+            <p><strong>Speakers:</strong> <span id="detailSpeakers"></span></p>
+            <p><strong>Category:</strong> <span id="detailCategory"></span></p>
+            <p><strong>Time:</strong> <span id="detailTime"></span></p>
+            <p id="detailDescription"></p>
+            <button id="closeDetail">Close Details</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Talk Event. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const rawTalkData = [
+            {
+                title: "The Future of AI in Software Development",
+                speakers: ["Dr. Ada Lovelace"],
+                category: ["AI", "Software Engineering", "Future Tech"],
+                duration: 60,
+                description: "An in-depth look at how artificial intelligence is reshaping the landscape of software creation, from automated code generation to intelligent testing frameworks."
+            },
+            {
+                title: "Mastering Modern JavaScript Frameworks",
+                speakers: ["John Doe", "Jane Smith"],
+                category: ["Web Development", "JavaScript", "Frameworks"],
+                duration: 60,
+                description: "Explore the latest trends and best practices in popular JavaScript frameworks like React, Vue, and Angular, and how to choose the right one for your project."
+            },
+            {
+                title: "Containerization Best Practices with Docker and Kubernetes",
+                speakers: ["Alex Chen"],
+                category: ["DevOps", "Containers", "Cloud Native"],
+                duration: 60,
+                description: "Learn how to efficiently deploy and manage your applications using Docker and Kubernetes, covering everything from basic setup to advanced orchestration."
+            },\n            {
+                title: "Building Scalable Microservices with Node.js",
+                speakers: ["Maria Gonzalez"],
+                category: ["Backend", "Node.js", "Microservices"],
+                duration: 60,
+                description: "A guide to designing and implementing robust, scalable microservices architectures using Node.js, focusing on performance and maintainability."
+            },\n            {
+                title: "Effective Data Visualization for Technical Reports",
+                speakers: ["Dr. Emily White"],
+                category: ["Data Science", "Visualization", "Analytics"],
+                duration: 60,
+                description: "Techniques and tools for creating compelling and informative data visualizations that clearly communicate complex technical information."
+            },\n            {
+                title: "Security in the Age of Cloud Computing",
+                speakers: ["David Lee", "Sarah Kim"],
+                category: ["Cybersecurity", "Cloud", "Security"],
+                duration: 60,
+                description: "Understanding the challenges and solutions for maintaining strong security postures in dynamic cloud environments, including compliance and threat detection."
+            }\n        ];\n\n        let allTalks = []; // This will store talks with calculated times\n        let uniqueCategories = new Set();\n        let activeFilters = new Set();\n\n        const eventStartTime = new Date();\n        eventStartTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM today\n\n        function formatTime(date) {\n            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });\n        }\n\n        function generateSchedule() {\n            let currentTime = new Date(eventStartTime);\n            allTalks = [];\n\n            rawTalkData.forEach((talk, index) => {\n                const talkStartTime = new Date(currentTime);\n                const talkEndTime = new Date(talkStartTime.getTime() + talk.duration * 60 * 1000);\n\n                allTalks.push({\n                    ...talk,\n                    startTime: talkStartTime,\n                    endTime: talkEndTime,\n                    displayTime: `${formatTime(talkStartTime)} - ${formatTime(talkEndTime)}`\n                });\n\n                talk.category.forEach(cat => uniqueCategories.add(cat));\n\n                currentTime = new Date(talkEndTime);\n\n                // Add 10-minute transition, except after the last talk or before lunch\n                if (index < rawTalkData.length - 1) {\n                    // Check if it's time for lunch break\n                    // Lunch after 3rd talk\n                    if (index === 2) {\n                        const lunchStartTime = new Date(currentTime.getTime() + 10 * 60 * 1000); // 10 min after talk 3 ends\n                        const lunchEndTime = new Date(lunchStartTime.getTime() + 60 * 60 * 1000); // 1 hour lunch\n\n                        allTalks.push({\n                            title: \"Lunch Break\",\n                            isBreak: true,\n                            startTime: lunchStartTime,\n                            endTime: lunchEndTime,\n                            displayTime: `${formatTime(lunchStartTime)} - ${formatTime(lunchEndTime)}`,\n                            duration: 60,\n                            category: [] // Breaks don't have categories\n                        });\n                        currentTime = new Date(lunchEndTime);\n                    } else {\n                        currentTime = new Date(currentTime.getTime() + 10 * 60 * 1000); // Add 10 mins transition\n                    }\n                }\n            });\n            renderCategoryFilters();\n        }\n\n        function renderTalks(talksToRender) {\n            const talksList = document.getElementById('talksList');\n            talksList.innerHTML = ''; // Clear previous list\n\n            if (talksToRender.length === 0) {\n                talksList.innerHTML = '<p>No talks found matching your criteria.</p>';\n                return;\n            }\n\n            talksToRender.forEach(item => {\n                if (item.isBreak) {\n                    const breakDiv = document.createElement('div');\n                    breakDiv.className = 'break-item';\n                    breakDiv.innerHTML = `\n                        <div class=\"break-time\">${item.displayTime}</div>\n                        <div class=\"break-label\">${item.title}</div>\n                    `;\n                    talksList.appendChild(breakDiv);\n                } else {\n                    const talkDiv = document.createElement('div');\n                    talkDiv.className = 'talk-item';\n                    talkDiv.innerHTML = `\n                        <div class=\"talk-time\">${item.displayTime}</div>\n                        <div class=\"talk-details-summary\">\n                            <h3>${item.title}</h3>\n                            <p>${item.speakers.join(', ')}</p>\n                            <p>${item.category.join(', ')}</p>\n                        </div>\n                    `;\n                    talkDiv.addEventListener('click', () => showTalkDetails(item));\n                    talksList.appendChild(talkDiv);\n                }\n            });\n        }\n\n        function renderCategoryFilters() {\n            const filtersContainer = document.getElementById('categoryFilters');\n            filtersContainer.innerHTML = '';\n\n            uniqueCategories.forEach(category => {\n                const button = document.createElement('button');\n                button.className = 'category-button';\n                button.textContent = category;\n                if (activeFilters.has(category)) {\n                    button.classList.add('active');\n                }\n                button.addEventListener('click', () => toggleCategoryFilter(category));\n                filtersContainer.appendChild(button);\n            });\n        }\n\n        function toggleCategoryFilter(category) {\n            if (activeFilters.has(category)) {\n                activeFilters.delete(category);\n            } else {\n                activeFilters.add(category);\n            }\n            applyFilters();\n            renderCategoryFilters(); // Re-render to update active state\n        }\n\n        function applyFilters() {\n            const searchTerm = document.getElementById('categorySearch').value.toLowerCase();\n            let filteredTalks = allTalks.filter(talk => {\n                if (talk.isBreak) return true; // Always show breaks\n\n                const matchesSearchTerm = talk.category.some(cat => cat.toLowerCase().includes(searchTerm)) ||\n                                        talk.title.toLowerCase().includes(searchTerm) ||\n                                        talk.speakers.some(speaker => speaker.toLowerCase().includes(searchTerm));\n\n                const matchesCategoryFilter = activeFilters.size === 0 || talk.category.some(cat => activeFilters.has(cat));\n\n                return matchesSearchTerm && matchesCategoryFilter;\n            });\n            renderTalks(filteredTalks);\n        }\n\n        function showTalkDetails(talk) {\n            const detailSection = document.getElementById('talkDetail');\n            document.getElementById('detailTitle').textContent = talk.title;\n            document.getElementById('detailSpeakers').textContent = talk.speakers.join(', ');\n            document.getElementById('detailCategory').textContent = talk.category.join(', ');\n            document.getElementById('detailTime').textContent = talk.displayTime;\n            document.getElementById('detailDescription').textContent = talk.description;\n            detailSection.classList.remove('hidden');\n        }\n\n        function closeTalkDetails() {\n            document.getElementById('talkDetail').classList.add('hidden');\n        }\n\n        // Event Listeners\n        document.getElementById('categorySearch').addEventListener('input', applyFilters);\n        document.getElementById('closeDetail').addEventListener('click', closeTalkDetails);\n\n        // Initial setup\n        generateSchedule();\n        renderTalks(allTalks);\n    </script>\n</body>\n</html>
